@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Cronômetro digital com registro de voltas, estatísticas e histórico.">
+
+    <title>Cronômetro Digital</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="aplicacao">
+
+        <!-- Cabeçalho -->
+
+        <header class="cabecalho">
+            <div>
+                <span class="subtitulo">CONTROLE DE TEMPO</span>
+                <h1>Cronômetro</h1>
+            </div>
+
+            <div id="status" class="status" hidden>
+    <span class="indicador"></span>
+    <span id="status-texto"></span>
+</div>
+        </header>
+
+
+        <!-- Painel principal -->
+
+        <section class="painel">
+
+            <div class="visor">
+
+                <p class="rotulo">TEMPO DECORRIDO</p>
+
+                <div id="tempo">00:00:00.000</div>
+
+                <p class="unidades">
+                    HORAS : MINUTOS : SEGUNDOS . MS
+                </p>
+
+            </div>
+
+
+            <!-- Botões de controle -->
+
+            <div class="controles">
+
+                <button id="iniciar" class="botao principal">
+                    Iniciar
+                </button>
+
+                <button id="pausar" class="botao">
+                    Pausar
+                </button>
+
+                <button id="reiniciar" class="botao">
+                    Reiniciar
+                </button>
+
+                <button id="registrar" class="botao">
+                    Registrar volta
+                </button>
+
+            </div>
+
+
+            <!-- Estatísticas -->
+
+            <div class="estatisticas">
+
+                <article class="estatistica">
+                    <span>Voltas</span>
+                    <strong id="quantidade-voltas">0</strong>
+                </article>
+
+                <article class="estatistica">
+                    <span>Melhor volta</span>
+                    <strong id="melhor-volta">--</strong>
+                </article>
+
+                <article class="estatistica">
+                    <span>Pior volta</span>
+                    <strong id="pior-volta">--</strong>
+                </article>
+
+                <article class="estatistica">
+                    <span>Tempo médio</span>
+                    <strong id="media-voltas">--</strong>
+                </article>
+
+            </div>
+
+
+            <!-- Registro de voltas -->
+
+            <section class="secao-voltas">
+
+                <div class="titulo-secao">
+                    <h2>Voltas registradas</h2>
+                    <span id="contador-voltas">0 registros</span>
+                </div>
+
+                <p id="voltas-vazias" class="mensagem-vazia">
+                    Nenhuma volta registrada.
+                </p>
+
+                <ul id="lista-voltas"></ul>
+
+            </section>
+
+
+            <!-- Salvamento da sessão -->
+
+            <div class="acoes-sessao">
+
+                <button id="salvar-sessao" class="botao">
+                    Salvar sessão
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Histórico -->
+
+        <section class="painel painel-historico">
+
+            <div class="titulo-secao">
+
+                <div>
+                    <h2>Histórico de sessões</h2>
+                    <p class="descricao">
+                        Consulte seus tempos registrados.
+                    </p>
+                </div>
+
+                <span id="contador-historico">0 sessões</span>
+
+            </div>
+
+            <div class="acoes-historico">
+
+                <button id="exportar" class="botao">
+                    Exportar CSV
+                </button>
+
+                <button id="limpar-historico" class="botao perigo">
+                    Limpar histórico
+                </button>
+
+            </div>
+
+            <p id="historico-vazio" class="mensagem-vazia">
+                Nenhuma sessão salva.
+            </p>
+
+            <div id="lista-historico"></div>
+
+        </section>
+
+
+        <!-- Atalhos -->
+
+        <section class="atalhos">
+
+            <h2>Atalhos do teclado</h2>
+
+            <div class="lista-atalhos">
+
+                <span>
+                    <kbd>Espaço</kbd> Iniciar / Pausar
+                </span>
+
+                <span>
+                    <kbd>V</kbd> Registrar volta
+                </span>
+
+                <span>
+                    <kbd>R</kbd> Reiniciar
+                </span>
+
+                <span>
+                    <kbd>S</kbd> Salvar sessão
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Rodapé -->
+
+        <footer>
+            Cronômetro Digital — HTML, CSS e JavaScript
+        </footer>
+
+    </main>
+
+
+    <!-- Notificação -->
+
+    <div id="notificacao" class="notificacao" role="status"></div>
+
+
+    <!-- Janela de confirmação -->
+
+    <dialog id="confirmacao">
+
+        <h2 id="confirmacao-titulo">Confirmação</h2>
+
+        <p id="confirmacao-mensagem"></p>
+
+        <form method="dialog" class="acoes-dialog">
+
+            <button value="cancelar" class="botao">
+                Cancelar
+            </button>
+
+            <button value="confirmar" class="botao principal">
+                Confirmar
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>
