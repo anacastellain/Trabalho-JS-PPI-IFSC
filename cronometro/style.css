@@ -1,0 +1,646 @@
+
+/* ========================================
+   VARIÁVEIS DE CORES E CONFIGURAÇÕES
+======================================== */
+
+:root {
+    color-scheme: dark;
+
+    --fundo: #101010;
+    --painel: #191919;
+    --superficie: #222222;
+    --botao: #292929;
+    --borda: #353535;
+
+    --texto: #f5f5f5;
+    --texto-secundario: #a0a0a0;
+
+    --verde: #22c55e;
+    --vermelho: #ef4444;
+    --amarelo: #eab308;
+
+    --raio: 16px;
+}
+
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+button {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.aplicacao {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.subtitulo {
+    color: var(--texto-secundario);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-top: 7px;
+    letter-spacing: -1px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+.indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--texto-secundario);
+}
+
+.status.executando {
+    color: var(--verde);
+}
+
+.status.executando .indicador {
+    background: var(--verde);
+    box-shadow: 0 0 10px var(--verde);
+}
+
+.status.pausado {
+    color: var(--amarelo);
+}
+
+.status.pausado .indicador {
+    background: var(--amarelo);
+}
+
+
+/* ========================================
+   PAINÉIS
+======================================== */
+
+.painel {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ========================================
+   VISOR DO CRONÔMETRO
+======================================== */
+
+.visor {
+    text-align: center;
+    padding: 30px 0 40px;
+}
+
+.rotulo {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--texto-secundario);
+    margin-bottom: 18px;
+}
+
+#tempo {
+    font-family: Consolas, Monaco, monospace;
+    font-size: clamp(25px, 8vw, 66px);
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    line-height: 1.3;
+}
+
+.unidades {
+    margin-top: 15px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--texto-secundario);
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.controles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--botao);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 15px 18px;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+.botao:hover:not(:disabled) {
+    background: #3a3a3a;
+    border-color: #606060;
+}
+
+.botao:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.botao:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+.botao:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.botao.principal {
+    background: #f5f5f5;
+    color: #101010;
+    border-color: #f5f5f5;
+}
+
+.botao.principal:hover:not(:disabled) {
+    background: #cccccc;
+}
+
+.botao.perigo {
+    color: var(--vermelho);
+}
+
+
+/* ========================================
+   ESTATÍSTICAS
+======================================== */
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.estatistica {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+}
+
+.estatistica span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.estatistica strong {
+    font-size: clamp(10px, 2vw, 16px);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#melhor-volta {
+    color: var(--verde);
+}
+
+#pior-volta {
+    color: var(--vermelho);
+}
+
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.titulo-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.titulo-secao h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.titulo-secao > span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+.descricao {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   REGISTROS DE VOLTAS
+======================================== */
+
+.secao-voltas {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--borda);
+}
+
+#lista-voltas {
+    list-style: none;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.registro-volta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.registro-volta strong {
+    font-size: 14px;
+}
+
+.tempo-parcial {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.tempo-total {
+    grid-column: 1 / -1;
+    color: var(--texto-secundario);
+    text-align: right;
+    font-size: 12px;
+}
+
+.registro-volta.volta-rapida {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.registro-volta.volta-lenta {
+    border-color: var(--vermelho);
+    color: var(--vermelho);
+}
+
+.mensagem-vazia {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    padding: 25px 10px;
+}
+
+
+/* ========================================
+   AÇÕES DA SESSÃO
+======================================== */
+
+.acoes-sessao {
+    margin-top: 20px;
+}
+
+.acoes-sessao .botao {
+    width: 100%;
+}
+
+
+/* ========================================
+   HISTÓRICO DE SESSÕES
+======================================== */
+
+.acoes-historico {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#lista-historico {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sessao {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.sessao summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.sessao-tempo {
+    display: block;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 22px;
+    margin-top: 12px;
+}
+
+.sessao-informacoes {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.sessao-voltas {
+    list-style: none;
+    margin: 15px 0;
+}
+
+.sessao-voltas li {
+    font-size: 12px;
+    padding: 10px 0;
+    line-height: 1.7;
+    border-bottom: 1px solid var(--borda);
+}
+
+.excluir-sessao {
+    color: var(--vermelho);
+    margin-top: 15px;
+    width: 100%;
+}
+
+
+/* ========================================
+   ATALHOS DO TECLADO
+======================================== */
+
+.atalhos {
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.atalhos h2 {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.lista-atalhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.lista-atalhos span {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+kbd {
+    display: inline-block;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    padding: 5px 8px;
+    margin-right: 5px;
+    color: var(--texto);
+}
+
+
+/* ========================================
+   NOTIFICAÇÕES
+======================================== */
+
+.notificacao {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+
+    width: max-content;
+    max-width: calc(100% - 30px);
+
+    background: #eeeeee;
+    color: #101010;
+
+    padding: 14px 22px;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translate(-50%, 20px);
+
+    transition: opacity 0.25s, transform 0.25s;
+
+    z-index: 100;
+}
+
+.notificacao.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* ========================================
+   JANELA DE CONFIRMAÇÃO
+======================================== */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: calc(100% - 40px);
+    max-width: 420px;
+
+    background: var(--painel);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+dialog h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+dialog p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--texto-secundario);
+}
+
+.acoes-dialog {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--texto-secundario);
+    padding: 25px 0;
+}
+
+
+/* ========================================
+   BARRA DE ROLAGEM
+======================================== */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #444444 transparent;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .painel {
+        padding: 20px 15px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estatistica strong {
+        font-size: 14px;
+    }
+
+    .botao {
+        font-size: 12px;
+        padding: 14px 8px;
+    }
+
+    .unidades {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 15px;
+    }
+
+    .tempo-parcial {
+        font-size: 13px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+}
+
+
+/* Redução de animações por acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+}
