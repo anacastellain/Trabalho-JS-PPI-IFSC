@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloco de Notas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Bloco de Notas</h1>
+
+    <div class="container">
+
+        <aside class="menu">
+            <button onclick="novaNota()">+ Nova nota</button>
+
+            <h2>Minhas notas</h2>
+
+            <ul id="listaNotas"></ul>
+        </aside>
+
+        <main class="editor">
+
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" placeholder="Título da nota">
+
+            <label for="conteudo">Conteúdo</label>
+            <textarea id="conteudo" placeholder="Escreva sua nota..."></textarea>
+
+            <div class="botoes">
+                <button onclick="salvarNota()">Salvar nota</button>
+                <button onclick="excluirNota()">Excluir nota</button>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
