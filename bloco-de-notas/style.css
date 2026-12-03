@@ -1,0 +1,180 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101010;
+    color: #eeeeee;
+    margin: 0;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.container {
+    display: flex;
+    max-width: 1100px;
+    min-height: 550px;
+    margin: auto;
+    background-color: #191919;
+    border: 1px solid #383838;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #00000080;
+}
+
+/* Menu lateral */
+
+.menu {
+    width: 30%;
+    background-color: #242424;
+    padding: 25px;
+    border-right: 1px solid #383838;
+}
+
+.menu h2 {
+    font-size: 16px;
+    color: #aaaaaa;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+#listaNotas {
+    list-style: none;
+    padding: 0;
+}
+
+#listaNotas li {
+    background-color: #303030;
+    border: 1px solid #404040;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+}
+
+#listaNotas li:hover {
+    background-color: #404040;
+    border-color: #888888;
+}
+
+/* Editor de notas */
+
+.editor {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+
+input, textarea {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: #121212;
+    color: #eeeeee;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    width: 100%;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #aaaaaa;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #777777;
+}
+
+textarea {
+    min-height: 320px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Botoes */
+
+button {
+    background-color: #eeeeee;
+    color: #101010;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #cccccc;
+    border-color: #cccccc;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.menu button {
+    width: 100%;
+}
+
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.botoes button:last-child {
+    background-color: #292929;
+    color: #eeeeee;
+    border: 1px solid #555555;
+}
+
+.botoes button:last-child:hover {
+    background-color: #404040;
+    border-color: #aaaaaa;
+}
+
+/* Adaptacao para telas menores */
+
+@media (max-width: 700px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #383838;
+    }
+
+    .editor {
+        padding: 20px;
+    }
+}
